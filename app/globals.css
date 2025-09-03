@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* ReLive nostalgic palette */
+:root {
+  --relive-bg: #f7f2e9;          /* warm beige */
+  --relive-bg-2: #f3e9da;        /* gradient partner */
+  --relive-card: #fffaf2;        /* soft card */
+  --relive-border: #eadfcd;      /* gentle border */
+  --relive-accent: #e8c66a;      /* soft gold */
+  --relive-accent-600: #d8b24a;  /* deeper gold */
+  --relive-slate: #6b7280;       /* faded slate */
+  --relive-ink: #2f343a;         /* readable ink */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Base */
+html, body {
+  height: 100%;
+}
+
+/* Warm gradient fallback on body */
+body {
+  position: relative;
+  z-index: 0; /* ensure content sits above background layers */
+  background: linear-gradient(180deg, var(--relive-bg) 0%, var(--relive-bg-2) 100%);
+  color: var(--relive-ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Fixed nostalgic photo background (from /public/photos-bg.jpg) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url('/photos-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  filter: blur(2px);
+  opacity: 0.35; /* keep subtle so UI stays readable */
+  pointer-events: none;
+}
+
+/* Warm gradient + beige veil overlay to soften the photo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  /* warm gradient with semi-transparent beige */
+  background: linear-gradient(
+      180deg,
+      rgba(255, 243, 224, 0.60) 0%,
+      rgba(255, 247, 230, 0.50) 45%,
+      rgba(245, 230, 211, 0.70) 100%
+    );
+  pointer-events: none;
+}
+
+/* Subtle focus ring override using our accent */
+:where(textarea, input, select):focus {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--relive-accent) 35%, transparent);
+}
